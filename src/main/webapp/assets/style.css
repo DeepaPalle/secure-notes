@@ -1,0 +1,195 @@
+@charset "UTF-8";
+:root{
+  --bg:#0b1220;
+  --card:#121a2b;
+  --card2:#0f1726;
+  --text:#e6e9f2;
+  --muted:#a9b1c7;
+  --line:#22304d;
+
+  --primary:#6ea8fe;
+  --primary2:#4c8dff;
+  --danger:#ff5d6c;
+  --success:#2dd4bf;
+
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 16px;
+  --radius2: 12px;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1200px 700px at 20% 10%, rgba(110,168,254,.22), transparent 60%),
+              radial-gradient(900px 600px at 80% 20%, rgba(45,212,191,.18), transparent 55%),
+              var(--bg);
+  color:var(--text);
+}
+
+a{ color:var(--primary); text-decoration:none; }
+a:hover{ text-decoration:underline; }
+
+.container{
+  max-width: 980px;
+  margin: 36px auto;
+  padding: 0 16px;
+}
+
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.badge{
+  font-size:12px;
+  color:rgba(255,255,255,.8);
+  border:1px solid rgba(255,255,255,.14);
+  padding:4px 10px;
+  border-radius:999px;
+  background: rgba(255,255,255,.06);
+}
+
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.10);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.card-body{ padding:18px; }
+
+.grid{
+  display:grid;
+  gap:14px;
+}
+.grid-2{ grid-template-columns: 1.2fr .8fr; }
+@media (max-width: 860px){
+  .grid-2{ grid-template-columns: 1fr; }
+}
+
+.h1{ font-size:22px; margin:0; }
+.h2{ font-size:16px; margin:0 0 10px; color:var(--muted); font-weight:600; }
+
+.input, .textarea{
+  width:100%;
+  background: rgba(0,0,0,.25);
+  border:1px solid rgba(255,255,255,.12);
+  color:var(--text);
+  padding:10px 12px;
+  border-radius: 12px;
+  outline:none;
+}
+.input:focus, .textarea:focus{
+  border-color: rgba(110,168,254,.7);
+  box-shadow: 0 0 0 4px rgba(110,168,254,.15);
+}
+.textarea{ min-height: 120px; resize: vertical; }
+
+.row{ display:flex; gap:10px; align-items:center; justify-content:space-between; }
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:10px 14px;
+  border-radius: 12px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color:var(--text);
+  cursor:pointer;
+  font-weight:600;
+}
+.btn:hover{ background: rgba(255,255,255,.10); }
+.btn-primary{
+  background: linear-gradient(180deg, var(--primary), var(--primary2));
+  border-color: rgba(110,168,254,.55);
+  color:#081226;
+}
+.btn-primary:hover{ filter: brightness(1.02); }
+.btn-danger{
+  background: rgba(255,93,108,.12);
+  border-color: rgba(255,93,108,.35);
+  color:#ffd0d6;
+}
+.btn-danger:hover{ background: rgba(255,93,108,.18); }
+
+.small{ font-size:12px; color:var(--muted); }
+.note{
+  padding:14px;
+  border-radius: var(--radius2);
+  border:1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.18);
+}
+.note-title{ font-weight:800; margin:0 0 6px; }
+.note-content{
+  margin:0 0 10px;
+  white-space: pre-wrap;
+  color: rgba(230,233,242,.92);
+}
+.note-actions{ display:flex; gap:8px; align-items:center; }
+.hr{ height:1px; background: rgba(255,255,255,.10); margin: 12px 0; border:0; }
+
+.toast{
+  padding:10px 12px;
+  border-radius: 12px;
+  border:1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: var(--muted);
+}
+/* Auth pages */
+.auth-wrap{
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 24px 16px;
+}
+
+.auth-card{
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-header{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  margin-bottom: 10px;
+}
+
+.auth-title{
+  margin:0;
+  font-size: 22px;
+  letter-spacing: .2px;
+}
+
+.auth-sub{
+  margin:0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.error{
+  margin: 12px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,93,108,.35);
+  background: rgba(255,93,108,.12);
+  color: #ffd0d6;
+}
+
+.auth-footer{
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
